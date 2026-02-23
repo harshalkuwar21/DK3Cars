@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DK3 Cars – Payment Management</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    :root {
+      --primary: #6c4ef6;
+      --accent: #9f7bff;
+      --success: #2ecc71;
+      --danger: #e74c3c;
+      --shadow: 0 18px 45px rgba(0, 0, 0, .15);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, rgba(108, 78, 246, .3), rgba(159, 123, 255, .3)),
+        url("/IMAGES/staff5.jpg") center/cover fixed;
+    }
+
+
+    /* NAVBAR */
+    .navbar {
+      max-width: 1500px;
+      margin: 25px auto;
+      padding: 14px 28px;
+      background: #fff;
+      border-radius: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 20px;
+      z-index: 999;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 28px;
+      font-weight: 700
+    }
+
+    .logo img {
+      width: 100px;
+      height: 100px;
+      border-radius: 14px;
+      transition: .3s
+    }
+
+    .logo img:hover {
+      transform: rotate(10deg) scale(1.08)
+    }
+
+    .nav-links a {
+      margin: 0 16px;
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      position: relative
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      height: 2px;
+      width: 0;
+      background: var(--primary);
+      transition: .3s
+    }
+
+    .nav-links a:hover::after {
+      width: 100%
+    }
+
+    .nav-icons {
+      display: flex;
+      gap: 18px
+    }
+
+    .nav-icons i {
+      font-size: 20px;
+      padding: 8px;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: .3s
+    }
+
+    .nav-icons i:hover {
+      background: #f3f4ff;
+      color: var(--primary);
+      transform: scale(1.15)
+    }
+
+    .contact-btn {
+      padding: 10px 22px;
+      border-radius: 22px;
+      border: none;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      transition: .3s
+    }
+
+    .contact-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 30px rgba(108, 78, 246, .45)
+    }
+
+    /* LAYOUT */
+    .container {
+      max-width: 1400px;
+      margin: auto;
+      display: flex;
+      gap: 24px;
+      padding-bottom: 40px
+    }
+
+    /* SIDEBAR */
+    .sidebar {
+      width: 240px;
+      background: #fff;
+      border-radius: 28px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+      animation: slideIn .6s ease forwards;
+    }
+
+    .sidebar ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px
+    }
+
+    .sidebar li {
+      padding: 14px 18px;
+      border-radius: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: .3s;
+    }
+
+    .sidebar li:hover {
+      background: #f3f4ff;
+      transform: translateX(6px)
+    }
+
+    .sidebar li.active {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+    }
+
+    /* MAIN */
+    .main {
+      flex: 1
+    }
+
+    .section-title {
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 16px
+    }
+
+    .summary {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-bottom: 24px;
+    }
+
+    .summary-card {
+      background: #fff;
+      padding: 20px;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .summary-card h3 {
+      font-size: 14px;
+      color: #555
+    }
+
+    .summary-card p {
+      font-size: 24px;
+      font-weight: 700;
+      margin-top: 6px
+    }
+
+    .table-card {
+      background: #fff;
+      border-radius: 20px;
+      overflow-x: auto;
+      box-shadow: var(--shadow);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1200px;
+      font-size: 14px;
+    }
+
+    th {
+      background: #f3f4ff;
+      color: var(--primary);
+      text-transform: uppercase;
+      font-size: 12px;
+    }
+
+    th,
+    td {
+      padding: 14px 16px;
+      border-bottom: 1px solid #eee;
+    }
+
+    tbody tr:hover {
+      background: #fafbff
+    }
+
+    td:nth-child(1),
+    td:nth-child(5),
+    td:nth-child(7),
+    td:nth-child(11),
+    td:nth-child(12) {
+      text-align: center;
+    }
+
+    .status {
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .pending {
+      background: #fff7ed;
+      color: #c2410c
+    }
+
+    .completed {
+      background: #ecfdf5;
+      color: #166534
+    }
+
+    .failed {
+      background: #fef2f2;
+      color: #991b1b
+    }
+
+    button {
+      border: none;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 12px;
+    }
+
+    .confirm {
+      background: var(--success);
+      color: #fff
+    }
+
+    .reject {
+      background: var(--danger);
+      color: #fff
+    }
+  </style>
+</head>
+
+<body>
+
+  <header class="navbar">
+    <div class="logo">
+      <img src="/IMAGES/logo.png">
+      DK3 Cars
+    </div>
+  </header>
+
+  <div class="container">
+
+    <aside class="sidebar">
+      <ul>
+        <li class="active" data-filter="all"><i class="fa fa-layer-group"></i> All Payments</li>
+        <li data-filter="pending"><i class="fa fa-clock"></i> Pending</li>
+        <li data-filter="completed"><i class="fa fa-check"></i> Completed</li>
+        <li data-filter="failed"><i class="fa fa-xmark"></i> Failed</li>
+         <li id="backBtn"><i class="fa fa-arrow-left"></i> Back</li>
+      </ul>
+    </aside>
+
+    <div class="main">
+      <h2 class="section-title">💳 Payment Management</h2>
+
+      <div class="summary">
+        <div class="summary-card">
+          <h3>Total Collected</h3>
+          <p id="total">₹0</p>
+        </div>
+        <div class="summary-card">
+          <h3>Pending</h3>
+          <p id="pending">₹0</p>
+        </div>
+        <div class="summary-card">
+          <h3>Failed</h3>
+          <p id="failed">₹0</p>
+        </div>
+      </div>
+
+      <div class="table-card">
+        <table>
+          <thead>
+            <tr>
+              <th>Sr No.</th>
+              <th>Customer</th>
+              <th>Email</th>
+              <th>Vehicle</th>
+              <th>BookingId</th>
+              <th>Date</th>
+              <th>Amount</th>
+              <th>Method</th>
+              <th>Txn ID</th>
+              <th>UTR</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="paymentBody">
+            <tr>
+              <td colspan="12" style="text-align:center;padding:20px;">Loading...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+    </div>
+  </div>
+<script>
+  const API_URL = "http://localhost:8081/api/payments";
+  let allPayments = [];
+
+  document.addEventListener("DOMContentLoaded", () => {
+    loadPayments();
+
+    document.querySelectorAll(".sidebar li").forEach(item => {
+      item.addEventListener("click", () => {
+        document.querySelectorAll(".sidebar li").forEach(i => i.classList.remove("active"));
+        item.classList.add("active");
+        filterPayments(item.dataset.filter);
+      });
+    });
+  });
+
+  // Load all payments once
+  async function loadPayments() {
+    try {
+      const res = await fetch(API_URL);
+      const data = await res.json();
+      allPayments = data.data || data || [];
+      renderPayments(allPayments);
+      calculateSummary(allPayments);
+    } catch (err) {
+      console.error("Error loading payments:", err);
+    }
+  }
+
+  // Frontend filtering (NO backend dependency)
+  function filterPayments(filter) {
+
+    let filtered = [];
+
+    if (filter === "all") {
+      filtered = allPayments;
+    }
+
+    else if (filter === "pending") {
+      filtered = allPayments.filter(p => p.status === "Pending");
+    }
+
+    else if (filter === "completed") {
+      filtered = allPayments.filter(p => p.status === "Approved");
+    }
+
+    else if (filter === "failed") {
+      filtered = allPayments.filter(p => p.status === "Rejected");
+    }
+
+    renderPayments(filtered);
+    calculateSummary(filtered);
+  }
+
+  function renderPayments(payments) {
+    const tbody = document.getElementById("paymentBody");
+    tbody.innerHTML = "";
+
+    if (!payments.length) {
+      tbody.innerHTML = `
+        <tr>
+          <td colspan="12" style="text-align:center;padding:20px;">
+            No Payments Found
+          </td>
+        </tr>`;
+      return;
+    }
+
+    payments.forEach((p, i) => {
+      tbody.innerHTML += `
+        <tr>
+          <td>${i + 1}</td>
+          <td>${p.customerName}</td>
+          <td>${p.email}</td>
+          <td>${p.vehicleName}</td>
+          <td>${p.bookingId}</td>
+          <td>${p.createdAt ? new Date(p.createdAt).toLocaleString() : '-'}</td>
+          <td>₹${p.amount}</td>
+          <td>${p.paymentMethod}</td>
+          <td>${p.transactionId}</td>
+          <td>${p.utr || '-'}</td>
+          <td>
+            <span class="status ${getStatusClass(p.status)}">
+              ${p.status}
+            </span>
+          </td>
+          <td>
+            ${p.status === "Pending" ? `
+              <button class="confirm" onclick="approve(${p.id})">Approve</button>
+              <button class="reject" onclick="reject(${p.id})">Reject</button>
+            ` : '-'}
+          </td>
+        </tr>`;
+    });
+  }
+
+  function calculateSummary(payments) {
+    let total = 0, pending = 0, failed = 0;
+
+    payments.forEach(p => {
+      if (p.status === "Approved") total += p.amount;
+      if (p.status === "Pending") pending += p.amount;
+      if (p.status === "Rejected") failed += p.amount;
+    });
+
+    document.getElementById("total").innerText = "₹" + total;
+    document.getElementById("pending").innerText = "₹" + pending;
+    document.getElementById("failed").innerText = "₹" + failed;
+  }
+
+  function getStatusClass(s) {
+    if (s === "Pending") return "pending";
+    if (s === "Approved") return "completed";
+    if (s === "Rejected") return "failed";
+    return "";
+  }
+
+  async function approve(id) {
+    await fetch(`${API_URL}/${id}/approve`, { method: "PUT" });
+    loadPayments();
+  }
+
+  async function reject(id) {
+    await fetch(`${API_URL}/${id}/reject`, { method: "PUT" });
+    loadPayments();
+  }
+
+  
+/* ================= BACK BUTTON ================= */
+document.getElementById("backBtn").addEventListener("click", () => {
+  window.location.href = "/staff-dashboard";
+});
+
+</script>
+
+
+</body>
+
+</html>

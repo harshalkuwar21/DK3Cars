@@ -1,0 +1,720 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DK3 Cars – Dashboard</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+      :root {
+            --primary: #6c4ef6;
+            --primary-dark: #5536f3;
+            --success: #2ecc71;
+            --warning: #f5a623;
+            --danger: #e74c3c;
+            --accent: #9f7bff;
+            /* FIXED (was missing) */
+            --glass: rgba(255, 255, 255, 0.95);
+            --shadow: 0 18px 45px rgba(0, 0, 0, 0.15);
+        }
+
+        /* ================= RESET ================= */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* ================= BODY ================= */
+        body {
+            min-height: 100vh;
+            /* Modern soft gradient overlay with background image */
+            background:
+                linear-gradient(135deg, rgba(108, 78, 246, 0.3), rgba(159, 123, 255, 0.3)),
+                /* soft purple overlay */
+                url("/IMAGES/staff5.jpg") center / cover fixed;
+            /* background image */
+
+            /* Optional: blur effect for image to make panels pop */
+            backdrop-filter: blur(2px);
+
+            color: #333;
+            font-family: 'Poppins', sans-serif;
+        }
+
+    /* ================= NAVBAR ================= */
+    .navbar {
+      max-width: 1500px;
+      margin: 25px auto;
+      padding: 14px 28px;
+      background: var(--glass);
+      border-radius: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 20px;
+      z-index: 999;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 28px;
+      font-weight: 700;
+    }
+
+    .logo img {
+      width: 100px;
+      height: 100px;
+      border-radius: 14px;
+      transition: .3s;
+    }
+
+    .logo img:hover {
+      transform: rotate(10deg) scale(1.08);
+    }
+
+    .nav-links a {
+      margin: 0 16px;
+      text-decoration: none;
+      color: #333;
+      font-weight: 500;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      height: 2px;
+      width: 0;
+      background: var(--primary);
+      transition: .3s;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-icons {
+      display: flex;
+      gap: 18px;
+    }
+
+    .nav-icons i {
+      font-size: 20px;
+      padding: 8px;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: .3s;
+    }
+
+    .nav-icons i:hover {
+      background: #f3f4ff;
+      color: var(--primary);
+      transform: scale(1.15);
+    }
+
+    .contact-btn {
+      padding: 10px 22px;
+      border-radius: 22px;
+      border: none;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+      transition: .3s;
+    }
+
+    .contact-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 30px rgba(108, 78, 246, .45);
+    }
+
+    /* ================= LAYOUT ================= */
+    .container {
+      max-width: 1400px;
+      margin: auto;
+      display: flex;
+      gap: 24px;
+      padding-bottom: 40px;
+    }
+
+    .main {
+      flex: 1;
+    }
+
+    /* ================= SIDEBAR ================= */
+    .sidebar {
+      width: 240px;
+      background: linear-gradient(180deg, #fff, #f3f1ff);
+      border-radius: 28px;
+      padding: 24px 16px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 120px;
+      height: fit-content;
+    }
+
+    .sidebar ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .sidebar li {
+      padding: 14px 18px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-weight: 500;
+      color: #555;
+      cursor: pointer;
+      transition: .35s;
+    }
+
+    .sidebar li i {
+      font-size: 20px;
+      color: var(--primary);
+    }
+
+    .sidebar li:hover {
+      background: rgba(108, 78, 246, .1);
+      color: var(--primary);
+      transform: translateX(6px);
+    }
+
+    .sidebar li.active {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      box-shadow: 0 15px 35px rgba(108, 78, 246, .45);
+    }
+
+    .sidebar li.active i {
+      color: #fff;
+    }
+
+    /* PAGE */
+    .main {
+      flex: 1;
+    }
+
+    .page-section {
+      display: none;
+      background: var(--glass);
+      border-radius: 28px;
+      padding: 30px;
+      box-shadow: var(--shadow);
+      margin-bottom: 30px;
+    }
+
+    .page-section.active-section {
+      display: block;
+    }
+
+    .section-title {
+      font-size: 24px;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    /* FORM */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .form-grid input {
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #dcdcdc;
+    }
+
+    .features {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+
+    .feature-item {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .feature-item input[type="text"] {
+      flex: 1;
+      padding: 10px;
+    }
+
+    .btn {
+      padding: 10px 18px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    /* ===== PROFESSIONAL VEHICLE CARDS ===== */
+    .vehicles-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 26px;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 22px;
+      overflow: hidden;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.12);
+      transition: .35s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 30px 65px rgba(0, 0, 0, 0.22);
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: contain;
+      background: linear-gradient(135deg, #f5f6ff, #ece9ff);
+      padding: 16px;
+    }
+
+    .card-body {
+      padding: 18px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .brand {
+      background: linear-gradient(135deg, #6c4ef6, #9f7bff);
+      color: #ffffff;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 12px;
+      width: fit-content;
+    }
+
+    .price {
+      font-size: 20px;
+      font-weight: 700;
+      color: black;
+    }
+
+    .sub {
+      font-size: 14px;
+      color: #6b7280;
+    }
+
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tag {
+      background: #eef2ff;
+      color: #4f46e5;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 14px;
+    }
+
+    .card-footer {
+      margin-top: auto;
+      padding: 14px 20px;
+      border-top: 1px solid #e5e7eb;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .btn-delete {
+      background: #ef4444;
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+    }
+
+    /* Remove increment/decrement arrows */
+    input[type=number]::-webkit-inner-spin-button,
+    input[type=number]::-webkit-outer-spin-button {
+      -webkit-appearance: none;
+      margin: 0;
+    }
+
+    input[type=number] {
+      -moz-appearance: textfield;
+      /* Firefox */
+    }
+
+    .button-right {
+      display: flex;
+      justify-content: flex-end;
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="logo">
+      <img src="/IMAGES/logo.png" alt="DK3 Cars Logo">
+      <span>DK3 Cars</span>
+    </div>
+
+    <nav class="nav-links">
+      <a href="#" class="active">Dashboard</a>
+      <a href="#vehicles">Vehicles</a>
+      <a href="#bookings">Bookings</a>
+      <a href="#users">Users</a>
+    </nav>
+    <div class="nav-icons">
+      <i class="fa fa-bell"></i>
+      <i class="fa fa-user-circle"></i>
+      <button class="contact-btn">Contact Us</button>
+    </div>
+  </header>
+  <div class="container">
+
+    <aside class="sidebar">
+      <ul>
+        <li class="active" data-section="add-vehicle">
+          <i class="fa fa-plus-circle"></i> Add Vehicle
+        </li>
+        <li data-section="view-vehicles">🚘 Vehicles List</li>
+        <li id="backToDashboard"> ← Back </li>
+      </ul>
+    </aside>
+
+    <main class="main">
+
+      <!-- ADD VEHICLE -->
+      <section class="page-section active-section" id="add-vehicle">
+        <h2 class="section-title">Add New Vehicle</h2>
+
+        <div class="form-grid">
+          <input type="text" id="vehicleName" placeholder="Vehicle Name">
+          <input type="text" id="brandName" placeholder="Brand">
+          <input type="text" id="price" placeholder="Price">
+          <input type="text" id="vehicleImage" placeholder="Image URL or Path">
+          <input type="number" id="mileage" placeholder="Mileage(Kmpl)">
+          <input type="number" id="power" placeholder="Power(Bhp)">
+          <input type="number" id="torque" placeholder="Torque(Nm)">
+          <input type="number" id="rating" placeholder="Rating">
+        </div>
+
+
+        <h4>Features</h4>
+        <div class="features" id="featuresContainer"></div>
+        <button id="addFeatureBtn" class="btn btn-primary"> Add Feature</button>
+        <br><br>
+        <div class="button-right">
+          <button id="addCarBtn" class="btn btn-primary">Add Vehicle</button>
+        </div>
+      </section>
+
+      <!-- VIEW VEHICLES -->
+      <section class="page-section" id="view-vehicles">
+        <h2 class="section-title">Vehicle List</h2>
+        <div class="vehicles-cards" id="vehiclesCardsContainer"></div>
+      </section>
+
+      <!-- IMAGE VIEW SECTION -->
+<section class="page-section" id="image-view">
+    <h2 class="section-title" id="imageViewName"></h2>
+    <img id="imageViewImg" style="max-width:100%;border-radius:20px;">
+</section>
+
+
+    </main>
+  </div>
+
+<script>
+
+/* ================= API URL ================= */
+const API_URL = "http://localhost:8081/api/vehicles";
+
+
+/* ================= SIDEBAR NAVIGATION ================= */
+document.querySelectorAll('.sidebar li[data-section]').forEach(li => {
+    li.addEventListener('click', () => {
+
+        document.querySelectorAll('.sidebar li')
+            .forEach(item => item.classList.remove('active'));
+
+        document.querySelectorAll('.page-section')
+            .forEach(section => section.classList.remove('active-section'));
+
+        li.classList.add('active');
+
+        const target = document.getElementById(li.dataset.section);
+        if (target) target.classList.add('active-section');
+
+        if (li.dataset.section === "view-vehicles") {
+            loadVehicles();
+        }
+    });
+});
+
+
+/* ================= ELEMENT REFERENCES ================= */
+const vehiclesCardsContainer = document.getElementById('vehiclesCardsContainer');
+const featuresContainer = document.getElementById('featuresContainer');
+
+const vehicleName = document.getElementById('vehicleName');
+const brandName = document.getElementById('brandName');
+const price = document.getElementById('price');
+const vehicleImage = document.getElementById('vehicleImage');
+const mileage = document.getElementById('mileage');
+const power = document.getElementById('power');
+const torque = document.getElementById('torque');
+const rating = document.getElementById('rating');
+
+
+/* ================= ADD FEATURE ================= */
+document.getElementById('addFeatureBtn').addEventListener('click', () => {
+
+    const div = document.createElement('div');
+    div.className = 'feature-item';
+
+    div.innerHTML = `
+        <input type="text" placeholder="Feature">
+        <button style="background:#ef4444;color:white;border:none;padding:6px 10px;border-radius:6px;">✖</button>
+    `;
+
+    div.querySelector('button').addEventListener('click', () => div.remove());
+
+    featuresContainer.appendChild(div);
+});
+
+document.getElementById('addCarBtn').addEventListener('click', async () => {
+
+    /* ================= VALIDATION ================= */
+
+    if (!vehicleName.value.trim()) {
+        alert("Please enter vehicle name");
+        return;
+    }
+
+    /* ===== PRICE VALIDATION ===== */
+    const priceValue = price.value.trim();
+
+    const priceRegex = /^(\d+(\.\d+)?\s?(lakh|crore))$/i;
+
+    if (!priceRegex.test(priceValue)) {
+        alert("Price must be like: 15 Lakh or 1.2 Crore");
+        return;
+    }
+
+    /* ===== RATING VALIDATION ===== */
+    const ratingValue = rating.value.trim();
+
+    const ratingRegex = /^(?:[1-4](\.\d)?|5(\.0)?)$/;
+
+    if (!ratingRegex.test(ratingValue)) {
+        alert("Rating must be between 1.0 to 5.0 (only 1 decimal allowed)");
+        return;
+    }
+
+    /* ================= FEATURES ================= */
+    const features = [...featuresContainer.querySelectorAll('input')]
+        .map(i => i.value.trim())
+        .filter(Boolean);
+
+    const vehicleData = {
+        name: vehicleName.value.trim(),
+        brand: brandName.value.trim(),
+        price: priceValue,   // now string
+        image: vehicleImage.value.trim() || "",
+        mileage: Number(mileage.value) || 0,
+        power: Number(power.value) || 0,
+        torque: Number(torque.value) || 0,
+        rating: Number(ratingValue),
+        features: features
+    };
+
+    try {
+
+        const response = await fetch(API_URL, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json"
+            },
+            body: JSON.stringify(vehicleData)
+        });
+
+        if (!response.ok) {
+            throw new Error("Failed to save vehicle");
+        }
+
+        alert("Vehicle Added Successfully!");
+
+        resetForm();
+        loadVehicles();
+
+    } catch (error) {
+        console.error(error);
+        alert("Error saving vehicle!");
+    }
+});
+
+
+/* ================= LOAD VEHICLES (GET API) ================= */
+async function loadVehicles() {
+
+    try {
+
+        const response = await fetch(API_URL);
+        const vehicles = await response.json();
+
+        vehiclesCardsContainer.innerHTML = "";
+
+        vehicles.forEach(vehicle => {
+
+            const card = document.createElement('div');
+            card.className = 'card';
+
+            card.innerHTML = `
+                <img class="car-img" 
+                     src="${vehicle.image || 'https://cdn-icons-png.flaticon.com/512/741/741407.png'}" 
+                     style="cursor:pointer">
+
+                <div class="card-body">
+                    <div class="brand">${vehicle.brand || "-"}</div>
+                    <h3>${vehicle.name}</h3>
+                    <div class="price">₹ ${vehicle.price}</div>
+                    <div class="sub">
+                        ${vehicle.mileage} kmpl · 
+                        ${vehicle.power} Bhp · 
+                        ${vehicle.torque} Nm
+                    </div>
+                    <div class="tags">
+                        ${(vehicle.features || [])
+                            .map(f => `<div class="tag">${f}</div>`)
+                            .join('')}
+                    </div>
+                </div>
+
+                <div class="card-footer">
+                    <div>
+                        <button class="btn btn-primary btn-view">View</button>
+                        <button class="btn-delete">Delete</button>
+                    </div>
+                    ⭐ ${Number(vehicle.rating || 0).toFixed(1)}
+                </div>
+            `;
+
+            /* VIEW BUTTON */
+            card.querySelector('.btn-view').addEventListener('click', () => {
+                alert(`
+Vehicle Details
+
+Name: ${vehicle.name}
+Brand: ${vehicle.brand}
+Price: ₹ ${vehicle.price}
+Mileage: ${vehicle.mileage} kmpl
+Power: ${vehicle.power} Bhp
+Torque: ${vehicle.torque} Nm
+Rating: ${vehicle.rating}
+Features: ${(vehicle.features || []).join(', ') || '-'}
+                `);
+            });
+
+            /* DELETE BUTTON */
+            card.querySelector('.btn-delete').addEventListener('click', async () => {
+
+                if (!confirm("Delete this vehicle?")) return;
+
+                await fetch(`${API_URL}/${vehicle.id}`, {
+                    method: "DELETE"
+                });
+
+                loadVehicles();
+            });
+
+            vehiclesCardsContainer.appendChild(card);
+        });
+
+    } catch (error) {
+        console.error("Error loading vehicles:", error);
+    }
+}
+
+
+/* ================= RESET FORM ================= */
+function resetForm() {
+    vehicleName.value = '';
+    brandName.value = '';
+    price.value = '';
+    vehicleImage.value = '';
+    mileage.value = '';
+    power.value = '';
+    torque.value = '';
+    rating.value = '';
+    featuresContainer.innerHTML = '';
+}
+
+
+/* ================= IMAGE CLICK VIEW ================= */
+document.addEventListener('click', function (e) {
+
+    if (e.target.classList.contains('car-img')) {
+
+        document.querySelectorAll('.page-section')
+            .forEach(section => section.classList.remove('active-section'));
+
+        document.getElementById('image-view')
+            .classList.add('active-section');
+
+        document.getElementById('imageViewName').innerText =
+            e.target.closest('.card').querySelector('h3').innerText;
+
+        document.getElementById('imageViewImg').src = e.target.src;
+    }
+});
+
+
+/* ================= INITIAL LOAD ================= */
+loadVehicles();
+
+
+/* ================= BACK BUTTON ================= */
+document.getElementById("backToDashboard").addEventListener('click', () => {
+    window.location.href = "/staff-dashboard";
+});
+
+</script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: DK3Cars
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/DK3CarShowroom?createDatabaseIfNotExist=true
+    username: root
+    password: admin
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  thymeleaf:
+    prefix: classpath:/templates/
+    suffix: .html
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+
+server:
+  port: 8081
